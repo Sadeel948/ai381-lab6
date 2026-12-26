@@ -36,9 +36,13 @@ Fill this table from `python -m llm.benchmark` (laptop, your model on CPU or GPU
 
 | Where | Concurrency | Total tokens/s | Cost while running | $ per 1M tokens |
 |---|---|---|---|---|
-| Laptop (write your model, CPU or GPU) | 4 | measured | electricity only | about 0 |
-| Cloud size, 2 vCPU / 4 GiB (Container Apps, or your laptop) | 4 | measured | about $0.216 per hour | 0.216 / (tokens per second × 3600) × 1,000,000 |
+| Laptop (qwen3:4b-instruct, RTX 3050 4 GB, 43% CPU / 57% GPU) | 1 / 4 | 8.5 / 8.3 | electricity only | about 0 |
+| Cloud size, 2 vCPU / 4 GiB (my laptop, qwen2.5:3b) | 1 / 4 | 2.6 / 4.0 | about $0.216 per hour | 23.05 / 14.83 |
 | Hosted API (for comparison) | n/a | n/a | per token | from the provider's price page |
 
 Scale to zero means the cloud LLM costs nothing while idle, but the first request after idle waits
 for a cold start (minutes for a large image): that trade-off belongs in your reflection.
+
+Cold start was about 6 s with the image already downloaded, measured until /v1/models answered (model not yet loaded); a real cloud cold start would likely be longer.
+
+A hosted API would likely be cheaper when traffic is low or irregular, or when its price per million tokens is below my $14.83 to $23.05.
